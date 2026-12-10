@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta id="theme-color" name="theme-color" content="#090d1b">
+  <title>Drone Parábola</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cover-active">
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-group"><a class="brand" href="#inicio" aria-label="Voltar ao in&#237;cio">DRONE PAR&#193;BOLA</a><button id="home-button" class="icon-button home-button hidden" type="button" title="Voltar ao in&#237;cio" aria-label="Voltar ao in&#237;cio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-6h6v6"/></svg></button></div>
+      <div class="top-actions">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Ativar tema claro" title="Tema claro"><svg class="icon-theme" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+        <button id="sound-toggle" class="icon-button" type="button" title="Silenciar sons" aria-label="Silenciar sons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg></button>
+        <button id="fullscreen" class="icon-button" type="button" title="Tela cheia" aria-label="Ativar tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></svg></button>
+      </div>
+    </header>
+
+    <section id="start-screen" class="screen start-screen">
+      <div class="cover-world" aria-hidden="true">
+        <svg class="cover-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="cover-sky" x2="0" y2="1"><stop class="sky-stop-top" offset="0"/><stop class="sky-stop-bottom" offset="1"/></linearGradient>
+            <linearGradient id="drone-shell" x2="0" y2="1"><stop stop-color="#d6fff7"/><stop offset="1" stop-color="#28a99e"/></linearGradient>
+            <filter id="camera-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect class="cover-sky" width="1600" height="900" fill="url(#cover-sky)"/>
+          <g class="cover-stars" data-parallax="0.12"><circle cx="250" cy="190" r="2"/><circle cx="490" cy="120" r="2"/><circle cx="1030" cy="160" r="2"/><circle cx="1380" cy="160" r="2"/><circle cx="1180" cy="280" r="1.5"/><circle cx="740" cy="260" r="1.5"/></g>
+          <circle class="cover-orb" cx="1310" cy="155" r="58"/>
+          <g class="cover-clouds" data-parallax="0.2"><path d="M-80 320q30-55 82-20 30-88 108-53 58-10 65 43 57 2 57 42H-70zm750-65q28-43 73-18 26-65 89-38 45-7 53 34 43 2 44 31H660zm560 115q22-38 61-17 22-58 78-34 40-7 47 31 39 0 42 25h-235z"/></g>
+          <path class="cover-lightning" d="m1150 315-34 72h34l-20 55 72-91h-39l24-36z"/>
+          <g class="signal-tower" data-parallax="0.48" data-result-phase="5" data-lit="false" transform="translate(1285 355)">
+            <path class="tower-line" d="M0 42v335M-58 377h116M-40 130h80M-27 210h54M-15 288h30M0 42l-42 335M0 42l42 335M-30 82h60"/>
+            <circle class="tower-light" cy="30" r="11"/>
+            <path class="signal-wave wave-one" d="M-37 9a51 51 0 0 1 0 42M37 9a51 51 0 0 0 0 42"/>
+            <path class="signal-wave wave-two" d="M-65-5a82 82 0 0 1 0 70M65-5a82 82 0 0 0 0 70"/>
+          </g>
+          <g class="city-layer city-far" data-parallax="0.12"><path d="M0 680h90V570h82v110h37V520h90v160h73V590h92v90h38V485h110v195h66V560h85v120h79V515h89v165h75V575h111v105h70V500h83v180h90v-70h87v70H0z"/></g>
+          <g class="city-layer city-mid" data-parallax="0.28"><path d="M0 750h70V650h98v100h42V590h110v160h60V665h90v85h60V575h120v175h60V635h95v115h70V575h98v175h60V635h105v115h70V590h120v160h90V650h102v100H0z"/></g>
+          <g class="city-layer city-near" data-parallax="0.48"><path d="M0 825h122V700h136v125h54V650h128v175h83V720h105v105h77V675h155v150h83V710h127v115h62V640h135v185h83V710h120v115H0z"/></g>
+          <g class="cover-windows" data-lit-count="0" data-parallax="0.48">
+            <g class="window-stage" data-window-stage="1"><path d="M47 720h9v16h-9zm19 0h9v16h-9zm110 0h9v16h-9zm19 0h9v16h-9zm186-50h9v16h-9zm19 0h9v16h-9zm162 70h9v16h-9zm19 0h9v16h-9zm207-45h9v16h-9zm19 0h9v16h-9zm224 35h9v16h-9zm19 0h9v16h-9zm193-70h9v16h-9zm19 0h9v16h-9zm210 70h9v16h-9zm19 0h9v16h-9z"/></g>
+            <g class="window-stage" data-window-stage="2"><path d="M254 705h9v16h-9zm19 0h9v16h-9zm265-37h9v16h-9zm19 0h9v16h-9zm467 16h9v16h-9zm19 0h9v16h-9z"/></g>
+            <g class="window-stage" data-window-stage="3"><path d="M88 768h9v16h-9zm19 0h9v16h-9zm380-42h9v16h-9zm19 0h9v16h-9zm720-24h9v16h-9zm19 0h9v16h-9z"/></g>
+            <g class="window-stage" data-window-stage="4"><path d="M636 690h9v16h-9zm19 0h9v16h-9zm560 40h9v16h-9zm19 0h9v16h-9z"/></g>
+            <g class="window-stage" data-window-stage="5"><path d="M331 755h9v16h-9zm19 0h9v16h-9zm810-55h9v16h-9zm19 0h9v16h-9z"/></g>
+          </g>
+          <g class="result-mini-tower" data-result-phase="1" data-lit="false" transform="translate(220 642) scale(.36)"><path class="tower-line" d="M0 42v335M-58 377h116M-40 130h80M-27 210h54M-15 288h30M0 42l-42 335M0 42l42 335M-30 82h60"/><circle class="tower-light" cy="30" r="11"/><path class="signal-wave wave-one" d="M-37 9a51 51 0 0 1 0 42M37 9a51 51 0 0 0 0 42"/><path class="signal-wave wave-two" d="M-65-5a82 82 0 0 1 0 70M65-5a82 82 0 0 0 0 70"/></g>
+          <g class="result-mini-tower" data-result-phase="2" data-lit="false" transform="translate(500 625) scale(.48)"><path class="tower-line" d="M0 42v335M-58 377h116M-40 130h80M-27 210h54M-15 288h30M0 42l-42 335M0 42l42 335M-30 82h60"/><circle class="tower-light" cy="30" r="11"/><path class="signal-wave wave-one" d="M-37 9a51 51 0 0 1 0 42M37 9a51 51 0 0 0 0 42"/><path class="signal-wave wave-two" d="M-65-5a82 82 0 0 1 0 70M65-5a82 82 0 0 0 0 70"/></g>
+          <g class="result-mini-tower" data-result-phase="3" data-lit="false" transform="translate(850 650) scale(.34)"><path class="tower-line" d="M0 42v335M-58 377h116M-40 130h80M-27 210h54M-15 288h30M0 42l-42 335M0 42l42 335M-30 82h60"/><circle class="tower-light" cy="30" r="11"/><path class="signal-wave wave-one" d="M-37 9a51 51 0 0 1 0 42M37 9a51 51 0 0 0 0 42"/><path class="signal-wave wave-two" d="M-65-5a82 82 0 0 1 0 70M65-5a82 82 0 0 0 0 70"/></g>
+          <g class="result-mini-tower" data-result-phase="4" data-lit="false" transform="translate(1080 625) scale(.44)"><path class="tower-line" d="M0 42v335M-58 377h116M-40 130h80M-27 210h54M-15 288h30M0 42l-42 335M0 42l42 335M-30 82h60"/><circle class="tower-light" cy="30" r="11"/><path class="signal-wave wave-one" d="M-37 9a51 51 0 0 1 0 42M37 9a51 51 0 0 0 0 42"/><path class="signal-wave wave-two" d="M-65-5a82 82 0 0 1 0 70M65-5a82 82 0 0 0 0 70"/></g>
+          <g class="delivered-package" transform="translate(1082 398)"><rect x="0" y="0" width="36" height="28" rx="5"/><path d="M6 9h24M6 16h24"/><circle cx="18" cy="23" r="2"/></g>
+          <path class="flight-trail" d="M820 450Q1000 220 1200 465"/>
+          <g class="hero-drone-svg" data-parallax="0.34">
+            <g class="drone-frame"><path d="M737 426 790 447M903 426 850 447M737 426l-18-15M903 426l18-15"/></g>
+            <g class="propeller" transform="translate(718 411)"><ellipse rx="25" ry="5"/><path d="M-23 0h46"/></g><g class="propeller" transform="translate(922 411)"><ellipse rx="25" ry="5"/><path d="M-23 0h46"/></g>
+            <g class="propeller" transform="translate(734 451)"><ellipse rx="22" ry="4"/><path d="M-20 0h40"/></g><g class="propeller" transform="translate(906 451)"><ellipse rx="22" ry="4"/><path d="M-20 0h40"/></g>
+            <rect class="drone-body-svg" x="787" y="430" width="66" height="35" rx="17"/><path class="drone-top" d="M800 433q20-19 40 0"/>
+            <circle class="camera-lens" cx="820" cy="464" r="8" filter="url(#camera-glow)"/><path class="package-cable" d="M820 469v27"/>
+            <g class="drone-package"><rect x="802" y="496" width="36" height="33" rx="6"/><path d="M809 507h22m-22 8h22"/><circle cx="820" cy="523" r="2.5"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="cover-brand" aria-label="Drone Parábola">
+        <div class="cover-logo"><span>DRONE</span><b>PARÁBOLA</b></div>
+        <svg class="logo-arc" viewBox="0 0 390 62" aria-hidden="true"><path d="M8 53Q190-27 376 53"/><g transform="translate(265 5)"><path d="M0 14h32M8 8 0 14l8 6m16-12 8 6-8 6"/><rect x="11" y="9" width="10" height="10" rx="4"/></g></svg>
+      </div>
+      <nav id="main-menu" class="main-menu hidden" aria-label="Menu principal">
+        <button class="menu-option" data-menu-index="0" id="play" type="button">Jogar</button>
+        <button class="menu-option" data-menu-index="1" id="how-to" type="button">Como jogar</button>
+        <button class="menu-option menu-mode" data-menu-index="2" id="mode-toggle" type="button" aria-label="Alternar modo de jogo"><span>Modo:</span><b id="mode-value">‹ 2 times ›</b></button>
+      </nav>
+      <p id="intro-prompt" class="intro-prompt">Clique para começar</p>
+    </section>
+
+    <section id="story-screen" class="screen story-screen hidden" aria-live="polite">
+      <div id="story-backdrop" class="story-backdrop" aria-hidden="true">
+        <div class="story-services story-scene-overlay">
+          <div class="story-service"><svg viewBox="0 0 96 96"><path d="M14 82V18h48v64M22 82V67h32v15M38 34v18m-9-9h18"/><g class="story-no-signal"><path d="M68 18q11-10 22 0M72 23q7-6 14 0M76 28q3-3 6 0"/><path class="signal-cut" d="m68 13 24 22"/></g></svg><span>Hospital</span></div>
+          <div class="story-service"><svg viewBox="0 0 96 96"><path d="M8 35 48 20l40 15v47H8zM20 48h12v12H20zm22 0h12v12H42zm22 0h12v12H64zM42 64h12v18H42zM48 20V6"/><path class="school-flag" d="M49 7 64 11 49 15z"/><g class="story-no-signal"><path d="M68 18q11-10 22 0M72 23q7-6 14 0M76 28q3-3 6 0"/><path class="signal-cut" d="m68 13 24 22"/></g></svg><span>Escola</span></div>
+          <div class="story-service"><svg viewBox="0 0 96 96"><path d="m7 43 41-30 41 30M14 40v44h68V40"/><circle cx="36" cy="49" r="6"/><circle cx="60" cy="52" r="4.5"/><path d="M36 54v19m0-12-8-5m8 5 8-5M36 73l-7 8m7-8 7 8M60 57v15m0-9-6-4m6 4 6-4M60 72l-5 8m5-8 5 8"/><g class="story-no-signal"><path d="M68 18q11-10 22 0M72 23q7-6 14 0M76 28q3-3 6 0"/><path class="signal-cut" d="m68 13 24 22"/></g></svg><span>Famílias</span></div>
+        </div>
+        <div class="story-equation story-scene-overlay math">f(x) = ax<sup>2</sup> + bx + c</div>
+        <div class="story-controls-demo story-scene-overlay"><span class="story-calculate-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5 9.8-9.8 3.5 3.5-9.8 9.8L4 21l.5-4.5ZM12.5 8l3.5 3.5m1.3-6.2 2.4 2.4"/></svg>Calcule antes</span><div><label><b><i class="math">a</i></b></label><label><b><i class="math">b</i></b></label><label><b><i class="math">c</i></b></label></div><button type="button" tabindex="-1">Voar</button></div>
+        <div class="story-batteries story-scene-overlay"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="5" y="10" width="100" height="52" rx="12"/><rect x="106" y="25" width="10" height="22" rx="5"/><rect x="13" y="18" width="25" height="36" rx="6"/><rect x="43" y="18" width="25" height="36" rx="6"/><rect x="73" y="18" width="25" height="36" rx="6"/></svg><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="5" y="10" width="100" height="52" rx="12"/><rect x="106" y="25" width="10" height="22" rx="5"/><rect x="13" y="18" width="25" height="36" rx="6"/><rect x="43" y="18" width="25" height="36" rx="6"/><rect x="73" y="18" width="25" height="36" rx="6"/></svg><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="5" y="10" width="100" height="52" rx="12"/><rect x="106" y="25" width="10" height="22" rx="5"/><rect x="13" y="18" width="25" height="36" rx="6"/><rect x="43" y="18" width="25" height="36" rx="6"/><rect x="73" y="18" width="25" height="36" rx="6"/></svg></div>
+      </div>
+      <div class="lesson-panel">
+        <div id="lesson-art" class="lesson-art" aria-hidden="true"></div>
+        <div id="lesson-copy" class="lesson-copy"><div id="story-counter" class="lesson-progress" aria-label="Progresso da explicação"></div><h2 id="story-title" class="lesson-title"></h2><p id="story-line" class="story-line"></p></div>
+        <div class="lesson-actions"><button id="story-back" class="lesson-back" type="button">‹ Voltar</button><button id="story-skip" class="lesson-back hidden" type="button">Pular</button><button id="story-next" class="button button-primary" type="button">Seguir ›</button></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <div class="mission-grid">
+        <section class="mission-panel">
+          <div class="game-title-row"><h1 id="phase-title" class="phase-title">Fase 1 &#8212; Decolagem</h1><div id="stage-dots-holder" class="stage-dots-holder" aria-live="polite"></div><button id="hint-top" class="icon-button hint-top hidden" type="button" title="Usar dica (custa 20% dos pontos)" aria-label="Usar dica, custa 20% dos pontos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9c1 .7 1.5 1.7 1.7 3.1h3.6c.2-1.4.7-2.4 1.7-3.1A6 6 0 0 0 12 3Z"/><path d="M10.2 19h3.6M10.8 21.5h2.4"/></svg></button><span id="hint-copy" class="hint-copy" aria-live="polite"></span></div>
+          <div id="game-question-card" class="game-question-card"><p id="mission-copy" class="mission-copy"></p>
+          <div id="calculation-card" class="calc-card"><div id="calc-questions" class="calc-questions"></div><span id="calc-feedback" class="feedback" aria-live="polite"></span></div>
+          <div id="flight-card" class="flight-card hidden">
+            <p id="coefficient-prompt" class="calc-prompt"></p>
+            <div class="coefficient-row"><div class="coefficients"><label><span class="math">a</span><input id="input-a" inputmode="decimal" type="number" step="any" placeholder=""></label><b class="plus"><span class="math">x&#178;</span> +</b><label><span class="math">b</span><input id="input-b" inputmode="decimal" type="number" step="any" placeholder=""></label><b class="plus"><span class="math">x</span> +</b><label><span class="math">c</span><input id="input-c" inputmode="decimal" type="number" step="any" placeholder=""></label></div><button id="fly" class="button button-primary" type="button">Voar</button><span id="flight-feedback" class="feedback" aria-live="polite"></span></div>
+          </div>
+          </div>
+        </section>
+        <section class="flight-column"><div class="hud"><div id="scoreboard" class="score-lines" aria-label="Placar"></div><div id="battery-list" class="battery-list" aria-label="Baterias restantes"></div><div id="tower-progress" class="tower-progress" aria-live="polite">0 de 5 torres no ar</div></div><section class="flight-panel"><div class="canvas-wrap"><canvas id="flight-canvas" aria-label="Vista da cidade e da trajet&#243;ria durante o voo"></canvas></div></section></section>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen result-screen hidden" tabindex="-1" aria-labelledby="result-title"><div class="result-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="result-content"><p class="eyebrow">MISSÃO CONCLUÍDA</p><h2 id="result-title"></h2><p id="result-copy" class="lead"></p><div id="final-scoreboard" class="final-scoreboard" aria-label="Placar final"></div><nav class="result-menu" aria-label="Opções da partida"><button id="play-again" class="menu-option selected" type="button" aria-current="true">Jogar de novo</button><button id="back-home" class="menu-option" type="button" aria-current="false">Voltar para o início</button></nav></div></section>
+  </main>
+
+  <dialog id="home-confirm" class="dialog home-confirm"><p>Voltar ao in&#237;cio? O progresso desta partida ser&#225; perdido.</p><div class="home-confirm-actions"><button id="home-confirm-leave" class="button button-primary" type="button">Voltar</button><button id="home-confirm-stay" class="button button-quiet" type="button">Continuar jogando</button></div></dialog>
+  <dialog id="hint-confirm" class="dialog home-confirm"><h2>Usar uma dica?</h2><p>Você vai perder 20% dos pontos desta fase.</p><div class="home-confirm-actions"><button id="hint-confirm-show" class="button button-primary" type="button">Mostrar dica</button><button id="hint-confirm-cancel" class="button button-quiet" type="button">Cancelar</button></div></dialog>
+  <audio id="background-music" src="audio/musica.mp3" loop preload="none"></audio>
+  <dialog id="teams-dialog" class="dialog start-dialog"><button class="dialog-close" id="teams-close" aria-label="Fechar">&times;</button><h2>Quem vai jogar?</h2><div id="team-fields" class="team-fields"><label>Time 1<input id="team1-name" maxlength="18" value="Equipe Aurora"></label><label>Time 2<input id="team2-name" maxlength="18" value="Equipe Eclipse"></label></div><div class="team-dialog-actions"><button class="button button-quiet" id="team-back" type="button">&lsaquo; Voltar</button><button class="button button-primary" id="team-follow" type="button">Seguir &rsaquo;</button></div></dialog>
+  <dialog id="phase-briefing" class="dialog phase-briefing" aria-labelledby="phase-briefing-title"><h2 id="phase-briefing-title"></h2><p id="phase-briefing-location" class="phase-briefing-location"></p><p id="phase-briefing-copy" class="phase-briefing-copy"></p><div class="phase-briefing-actions"><button id="phase-briefing-continue" class="button button-primary" type="button" autofocus>Começar entrega</button></div></dialog>
+  <dialog id="solution-dialog" class="dialog solution-dialog" aria-labelledby="solution-title"><header class="resolution-header"><h2 id="solution-title">Resolução</h2></header><div id="solution-body" class="solution-body"></div><footer class="resolution-footer"><div id="solution-step-dots" class="resolution-step-dots" aria-label="Progresso da resolução"></div><button id="solution-back" class="resolution-back" type="button" hidden>‹ Voltar</button><button id="solution-continue" class="button button-primary" type="button" autofocus>Próximo passo</button></footer></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
